@@ -1,7 +1,7 @@
 {
   "name": "rivora",
-  "version": "1.0.1",
-  "description": "Sign in to Rivora and implement a feature from its approved, version-pinned handoff.",
+  "version": "1.2.0",
+  "description": "Sign in to Rivora from Cursor. Build from your team's approved handoffs, see what's waiting on you, capture ideas, answer questions and add context for review.",
   "author": {
     "name": "Rivora Connect",
     "email": "anurag@rivoraconnect.com.au"
@@ -10,6 +10,7 @@
     "rivora",
     "feature-pack",
     "handoff",
+    "product-memory",
     "mcp",
     "oauth"
   ],

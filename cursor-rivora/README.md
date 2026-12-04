@@ -1,6 +1,6 @@
 # Rivora Cursor plugin
 
-Cursor plugin for implementing from a published Rivora feature-pack handoff.
+Cursor plugin for Rivora: build from a published feature-pack handoff, and work with your Rivora workspace from Cursor. See what's waiting on you, answer questions, capture ideas and add context for review.
 
 Connecting opens Rivora in the browser. The person signs in with their Rivora account, and Cursor keeps the access token from that login. The plugin does not ask for a pasted token.
 
@@ -14,14 +14,27 @@ If you already added Rivora to Cursor with a workspace token, remove that entry 
 
 1. Reload Cursor after installing the plugin (**Developer: Reload Window**).
 2. Open Customize and choose Connect on the Rivora MCP server.
-3. Sign in on the Rivora page with the same account used in Rivora. Choose the workspace when more than one is available.
+3. Sign in on the Rivora page with the same account used in Rivora. Choose the workspace when more than one is available, tick what Cursor may do, and press Allow.
 4. Return to Cursor. The Rivora server should show as connected.
 
-The access token follows that person and the workspace they confirmed. `handoff:read` covers published handoffs they can read. `proposal:write` is present only when Rivora allows that person to submit a proposal.
+The access token follows that person and the workspace they confirmed. Reading approved handoffs is always included. The other permissions are granted only when the person ticks them and their role allows them: reading memory, rules and questions; sending suggestions; capturing ideas and adding context; answering questions. A Reviewer can only allow reading.
+
+## Reconnect to allow more
+
+A connection keeps what was allowed when it was made. If the agent says "Reconnect Rivora to allow …", disconnect Rivora in Cursor's MCP settings, connect it again and tick the box the message names.
 
 ## Use
 
 In a repository you are allowed to change, type `/implement-from-handoff`, or type `@` and attach that skill. You can also name a Rivora feature, handoff id, or version pin. The agent should state the version pin and content hash, then edit the open repository.
+
+The other skills:
+
+- `/whats-waiting`: your ideas, your features and the questions waiting for an answer, with links.
+- `/answer-my-questions`: go through a feature's questions one at a time and save your answers.
+- `/capture-idea`: capture a new idea on a product and get its link.
+- `/add-context`: send notes, or the text of files you name, to the Memory Inbox for review.
+
+Nothing here approves or publishes. Each change returns a link to the Rivora screen where a person reviews it.
 
 Useful checks:
 
@@ -52,7 +65,11 @@ cursor-rivora/
   assets/logo.png
   mcp.json
   skills/implement-from-handoff/SKILL.md
+  skills/whats-waiting/SKILL.md
+  skills/answer-my-questions/SKILL.md
+  skills/capture-idea/SKILL.md
+  skills/add-context/SKILL.md
   README.md
 ```
 
-The MCP server name is `rivora`. The public OAuth client id is `rivora-cursor`. Tools are `find_handoffs`, `get_handoff`, `get_handoff_section`, `list_handoff_citations`, `search_handoff_evidence`, `list_handoff_open_questions`, and `propose_handoff_changes`.
+The MCP server name is `rivora`. The public OAuth client id is `rivora-cursor`. Tools are `find_handoffs`, `get_handoff`, `get_handoff_section`, `list_handoff_citations`, `search_handoff_evidence`, `list_handoff_open_questions`, `propose_handoff_changes`, `search_context`, `my_work`, `list_questions`, `capture_idea`, `answer_question`, and `add_context`.

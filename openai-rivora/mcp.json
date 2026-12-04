@@ -17,7 +17,10 @@
             ],
             "defaultScopes": [
               "handoff:read",
-              "proposal:write"
+              "context:read",
+              "proposal:write",
+              "request:write",
+              "question:answer"
             ]
           }
         }

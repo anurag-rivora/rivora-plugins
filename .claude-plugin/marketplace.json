@@ -1,6 +1,6 @@
 {
   "name": "rivora",
-  "description": "Rivora Product OS plugins: build from an approved feature handoff in Claude Code.",
+  "description": "Rivora Product OS plugins: build from approved handoffs and work with your team's product memory from Claude Code.",
   "owner": {
     "name": "Rivora Connect",
     "email": "anurag@rivoraconnect.com.au"
@@ -9,7 +9,7 @@
     {
       "name": "rivora",
       "source": "./claude-rivora",
-      "description": "Sign in to Rivora and implement a feature from its approved, version-pinned handoff."
+      "description": "Sign in to Rivora from Claude Code. Build from your team's approved handoffs, see what's waiting on you, capture ideas, answer questions and add context for review."
     }
   ]
 }
