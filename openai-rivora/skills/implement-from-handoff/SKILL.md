@@ -23,7 +23,7 @@ Rivora is the source of the approved feature pack. The open repository is the co
    - `architecture_module_impact_map`
    - `feature_intent_and_problem_framing`
    - `executive_summary`
-3. Call `list_handoff_open_questions`. Treat unresolved questions as scope you must not invent past.
+3. Call `list_handoff_open_questions`. Treat unresolved questions as scope you must not invent past. A question marked `withheld` has no words here: Rivora wrote it while reading a business rule this workspace keeps from agents. Treat it as open scope you can't see, tell the user, and share its `link`. A question with `answer_withheld` and no `user_answer` was answered in Rivora with words kept from agents: treat it as answered but unknown to you, never guess the answer, and tell the user to read it in Rivora.
 4. Call `list_handoff_citations` when a requirement needs its source. Use `search_handoff_evidence` only to search evidence frozen in that same handoff.
 5. Tell the user the `version_pin` and `content_hash` from `get_handoff` before editing files.
 

@@ -21,7 +21,7 @@ Use the Rivora tools only. Never call Rivora's web address or API yourself, and 
 
 - `answered_from_memory`: memory has a suggested answer that a person has to accept;
 - `waiting`: questions with no answer yet, out-of-date ones first, then by impact;
-- `answered`: already answered. Show these only if the person asks.
+- `answered`: already answered. Show these only if the person asks. When an item has `answer_withheld` instead of `answer`, its answer stays in Rivora: say so and give the feature's `link`.
 
 Also tell the person when:
 
@@ -33,7 +33,8 @@ Also tell the person when:
 Work through `answered_from_memory`, then `waiting`. For each question show the question, the output it is for, its owner and its impact (blocking, important or nice to confirm). Then:
 
 - **Memory has an answer** (`memory_answer` with `quoted_text`): show the quoted answer with its source, who confirmed it and when. Ask whether to accept it as it is, change it, or skip.
-- **Memory's answer is withheld** (`memory_answer` with `withheld`): memory has an answer from a business rule marked Confidential, which this workspace keeps from agents. Say so, and that the person can see and accept it in Rivora's Questions view (the `link`). Move on.
+- **Memory's answer is withheld** (`memory_answer` with `withheld`): memory has an answer this workspace keeps from agents: from a business rule marked Confidential, or saved from a withheld question. Say so, and that the person can see and accept it in Rivora's Questions view (the `link`). Move on.
+- **Question withheld** (`withheld`, no `question`): Rivora wrote it while reading a business rule this workspace keeps from agents, such as one marked Confidential, so its words stay in Rivora. Tell the person its output, owner and impact, and that they can read and answer it in Rivora's Questions view (the `link`). Don't guess what it asks. Move on.
 - **Out of date** (`out_of_date`): the earlier answer memory had no longer holds. Ask for the person's own answer.
 - **No suggestion**: ask for their answer, or skip.
 
